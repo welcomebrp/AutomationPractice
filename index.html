@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product entry • Technology Channel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#15243b;font:15px system-ui}header{background:#10253c;color:white}main,header div{width:min(850px,92%);margin:auto}header div,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header div{padding:18px 0;font-weight:700}header span{color:#87e5cc;font-size:13px}h1{letter-spacing:-1px;margin:29px 0 5px}p,small{color:#607086;line-height:1.6;margin:0 0 18px}section{background:white;padding:24px;border:1px solid #e0e5ec;border-radius:16px;box-shadow:0 3px 8px #15243b05}article{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:18px}h2{font-size:19px;margin:0 0 18px}fieldset{display:grid;grid-template-columns:1fr 1fr;gap:16px;border:0;padding:0;margin:0;min-width:0}label{font-weight:600;font-size:13px;min-width:0}input,select,button{font:inherit;padding:12px;border:1px solid #ced7e1;border-radius:8px;background:white;color:inherit;max-width:100%}label input,select{display:block;width:100%;margin-top:6px;font:400 15px system-ui}button{cursor:pointer;font-size:14px;font-weight:650}button:hover{filter:brightness(.95)}button:disabled{opacity:.5;cursor:default}.primary{background:#087664;color:white;border-color:transparent}.wide{grid-column:1/-1}output{display:block;color:#086451;margin-top:12px;font-size:14px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}th,td{padding:12px;text-align:left;border-bottom:1px solid #edf0f5}th{background:#f4f6fa;color:#52657b}#log{overflow:auto;max-height:350px;margin-top:14px}#log p{text-align:center;padding:22px}main{padding-bottom:36px}section{min-width:0}@media(max-width:760px){article{grid-template-columns:1fr}section{padding:17px}fieldset{gap:10px}}
+a{margin-top:20px;background:#087664;color:white;text-decoration:none;font-weight:650;padding:11px 16px;border-radius:8px}a:hover{background:#055849}@media(max-width:520px){fieldset{grid-template-columns:1fr}a{margin:0 0 12px}}</style>
+<header><div>Technology Channel <span>AI READY TRAINING &nbsp; / &nbsp; OFFLINE DEMO</span></div></header>
+<main><div class="row"><h1>Product entry</h1><a download="products-10.csv" href="data:text/csv;charset=utf-8;base64,77u/U0tVLFByb2R1Y3QgTmFtZSxDYXRlZ29yeSxCcmFuZCxQcmljZSBOUFIsU3RvY2sNClRDLTAwMSxXaXJlbGVzcyBFYXJidWRzIC0gQmxhY2ssQXVkaW8sU2V0aSwyNDkwLDM5DQpUQy0wMDIsV2lyZWxlc3MgTW91c2UgLSBCbGFjayxDb21wdXRpbmcsRmV3YSw4NTAsNTMNClRDLTAwMyxGYXN0IENoYXJnZXIgLSBCbGFjayxNb2JpbGUsSGltYWwsMTQwMCw2Nw0KVEMtMDA0LERlc2sgTGFtcCAtIEJsYWNrLE9mZmljZSxLb3NoaSwxNDkwLDgxDQpUQy0wMDUsRGF5cGFjayAtIEJsYWNrLFRyYXZlbCxSdXBhLDIxMDAsNg0KVEMtMDA2LFN0ZWVsIEJvdHRsZSAtIEJsYWNrLEtpdGNoZW4sU2V0aSw4OTAsMjANClRDLTAwNyxZb2dhIE1hdCAtIEJsYWNrLEZpdG5lc3MsRmV3YSwxMTkwLDM0DQpUQy0wMDgsV2FsbCBDbG9jayAtIEJsYWNrLEhvbWUsSGltYWwsOTUwLDQ4DQpUQy0wMDksTWluaSBUcmlwb2QgLSBCbGFjayxQaG90b2dyYXBoeSxLb3NoaSw4NTAsNjINClRDLTAxMCxMYXB0b3AgU2xlZXZlIC0gQmxhY2ssQWNjZXNzb3JpZXMsUnVwYSw5OTAsNzYNCg==">↓ Download CSV</a></div><p>Download 10 sample products and enter them one at a time. Reloading clears your entries.</p>
+<article><section><h2>New product</h2><form id="entry"><fieldset id="fields">
+<label>SKU<input name="sku" required placeholder="TC-001"></label>
+<label>Product Name<input name="product" required placeholder="Wireless Earbuds - Black"></label>
+<label>Category<select name="category" required><option value="">Choose category</option></select></label>
+<label>Brand<input name="brand" required placeholder="Seti"></label>
+<label>Price NPR<input name="price" type="number" step=".01" min=".01" required placeholder="2490"></label>
+<label>Stock<input name="stock" type="number" min="0" required placeholder="39"></label>
+<button class="primary wide">+ Add product</button></fieldset></form><output id="notice"></output></section>
+</article>
+<section><div class="row"><strong id="count">Products (0)</strong><button id="clearAll">Reset demo</button></div><div id="log"><p>No products added yet.</p></div></section></main>
+<script>
+const $=id=>document.getElementById(id), f=$('entry'), inputs=Array.from(f.querySelectorAll('input,select')), seen=new Set()
+for(let c of 'Audio Computing Mobile Office Travel Kitchen Fitness Home Photography Accessories'.split(' '))inputs[2].add(new Option(c,c))
+const headers=['SKU','Product Name','Category','Brand','Price NPR','Stock']
+
+function add(){
+ let a=inputs.map(e=>e.value.trim()),key=a[0].toUpperCase()
+ if(a.includes('')||!f.checkValidity())return 'Invalid or missing field'
+ if(seen.has(key))return 'Duplicate SKU'
+ if(!seen.size)$('log').innerHTML='<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody id="items"></tbody></table>'
+ let row=$('items').insertRow(0)
+ for(let x of a)row.insertCell().textContent=x
+ seen.add(key);$('count').textContent='Products ('+seen.size+')';return ''
+}
+f.onsubmit=e=>{e.preventDefault();let err=add();$('notice').textContent=err||'Added '+inputs[0].value;if(!err)f.reset()}
+$('clearAll').onclick=()=>{if(confirm('Clear all demo products and start again?')){f.reset();$('notice').textContent='';seen.clear();$('count').textContent='Products (0)';$('log').innerHTML='<p>No products added yet.</p>'}}
+</script></html>
